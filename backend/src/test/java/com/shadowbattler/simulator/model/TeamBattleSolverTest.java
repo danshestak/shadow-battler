@@ -117,6 +117,5 @@ public class TeamBattleSolverTest {
         solver.solve();
 
         System.out.printf("TeamBattleSolver test BattleResult: %s\n", solver.getBattleResult());
-        System.out.printf("log: %s\n", solver.getBattleState().log.toString());
     }
 }

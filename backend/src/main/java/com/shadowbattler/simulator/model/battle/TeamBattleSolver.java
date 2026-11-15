@@ -24,13 +24,6 @@ public class TeamBattleSolver implements BattleSolver {
         this.playerTeam = playerTeam;
         this.opponentTeam = opponentTeam;
         this.opponentStartingShields = opponentStartingShields;
-
-        this.battleState = new BattleState(
-            this.playerTeam,
-            this.opponentTeam,
-            (byte)this.opponentStartingShields,
-            this.shouldLog
-        );
     }
 
     public TeamBattleSolver(Creature playerCreature, Team<Creature> opponentTeam, int opponentStartingShields) {
@@ -39,13 +32,6 @@ public class TeamBattleSolver implements BattleSolver {
         this.playerTeam = new Team<>(playerCreature, null, null);
         this.opponentTeam = opponentTeam;
         this.opponentStartingShields = opponentStartingShields;
-        
-        this.battleState = new BattleState(
-            this.playerTeam,
-            this.opponentTeam,
-            (byte)this.opponentStartingShields,
-            this.shouldLog
-        );
     }
 
     public void enableLogging() {
@@ -80,7 +66,14 @@ public class TeamBattleSolver implements BattleSolver {
         final List<BattleState> finishedStates = new ArrayList<>();
         int fastestWinTime = Integer.MAX_VALUE;
 
-        activeStates.add(this.battleState);
+        activeStates.add(
+            new BattleState(
+                this.playerTeam,
+                this.opponentTeam,
+                (byte)this.opponentStartingShields,
+                this.shouldLog
+            )
+        );
 
         while (!activeStates.isEmpty()) {
             //grouping states by how comparable they are to reduce the n in O(n^2) for pruning
@@ -160,7 +153,8 @@ public class TeamBattleSolver implements BattleSolver {
             playerCreature.getSpecies(),
             null,
             playerCreature.getLevel(),
-            this.opponentTeam.stream().filter(Objects::nonNull).allMatch(c -> c.getLevel() == trainerLevel) ? trainerLevel : null
+            this.opponentTeam.stream().filter(Objects::nonNull).allMatch(c -> c.getLevel() == trainerLevel) ? trainerLevel : null,
+            fastestWin == null ? null : fastestWin.log
         );
     }
 

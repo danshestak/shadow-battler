@@ -23,7 +23,7 @@ public class BattleLog {
                 .append(this.time/1000d)
                 .append("s] ")
                 .append(this.isPlayer ? "PLAYER_" : "OPPONENT_")
-                .append(this.action);
+                .append(Actions.getName(this.action));
             
             if (this.action == Actions.FAST_ATTACK || Actions.isChargedAttack(this.action)) {
                 sb.append(" (");

@@ -37,4 +37,19 @@ public final class Actions {
     public static byte getCharged(int n) {
         return (byte)(32 | n);
     }
+
+    public static String getName(byte action) {
+        if (action == 0) {
+            return "NONE";
+        } else if (action == 1) {
+            return "FAST";
+        } else if (action == 2) {
+            return "STUN";
+        } else if (isChargedAttack(action)) {
+            return "CHARGED_" + getId(action);
+        } else if (isSwitch(action)) {
+            return "SWITCH_" + getId(action);
+        }
+        return "UNKNOWN";
+    }
 }

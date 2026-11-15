@@ -27,6 +27,7 @@ public class BattleResult implements Comparable<BattleResult> {
     private final Opponent opponent;
     private final Double playerLevel;
     private final Integer trainerLevel;
+    private final BattleLog log;
 
     private static final double SCORE_CALCULATION_CONSTANT = 100000000.0;
     
@@ -40,7 +41,8 @@ public class BattleResult implements Comparable<BattleResult> {
         Species playerSpecies,
         Opponent opponent,
         Double playerLevel,
-        Integer trainerLevel
+        Integer trainerLevel,
+        BattleLog log
     ) {
         this.timeElapsed = timeElapsed;
         this.winPercent = winPercent;
@@ -53,6 +55,7 @@ public class BattleResult implements Comparable<BattleResult> {
         this.opponent = opponent;
         this.playerLevel = playerLevel;
         this.trainerLevel = trainerLevel;
+        this.log = log;
     }
 
     private BattleResult(
@@ -66,7 +69,8 @@ public class BattleResult implements Comparable<BattleResult> {
         Species playerSpecies,
         Opponent opponent,
         Double playerLevel,
-        Integer trainerLevel
+        Integer trainerLevel,
+        BattleLog log
     ) {
         this.timeElapsed = timeElapsed;
         this.winPercent = winPercent;
@@ -79,6 +83,7 @@ public class BattleResult implements Comparable<BattleResult> {
         this.opponent = opponent;
         this.playerLevel = playerLevel;
         this.trainerLevel = trainerLevel;
+        this.log = log;
     }
 
     public static BattleResult averageOf(List<BattleResult> battleResults, Opponent opponent) {
@@ -120,7 +125,8 @@ public class BattleResult implements Comparable<BattleResult> {
             first == null ? null : first.playerSpecies, 
             opponent == null ? (first == null ? null : first.opponent) : opponent, 
             first == null ? null : first.playerLevel, 
-            first == null ? null : first.trainerLevel
+            first == null ? null : first.trainerLevel,
+            first == null ? null : first.log
         );
     }
 
@@ -224,6 +230,10 @@ public class BattleResult implements Comparable<BattleResult> {
         return Optional.ofNullable(this.trainerLevel);
     }
 
+    public Optional<BattleLog> getLog() {
+        return Optional.ofNullable(this.log);
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -239,6 +249,7 @@ public class BattleResult implements Comparable<BattleResult> {
         sb.append(", opponent=").append(opponent);
         sb.append(", playerLevel=").append(playerLevel);
         sb.append(", trainerLevel=").append(trainerLevel);
+        sb.append(", log=").append(log);
         sb.append('}');
         return sb.toString();
     }
