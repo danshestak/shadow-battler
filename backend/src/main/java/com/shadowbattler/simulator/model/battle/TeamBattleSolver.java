@@ -16,7 +16,6 @@ public class TeamBattleSolver implements BattleSolver {
     private final Team<Creature> playerTeam;
     private final Team<Creature> opponentTeam;
     private final int opponentStartingShields;
-    private boolean shouldLog = false;
 
     public TeamBattleSolver(Team<Creature> playerTeam, Team<Creature> opponentTeam, int opponentStartingShields) {
         if (playerTeam.size() == 0 || opponentTeam.size() == 0) throw new IllegalStateException();
@@ -24,6 +23,13 @@ public class TeamBattleSolver implements BattleSolver {
         this.playerTeam = playerTeam;
         this.opponentTeam = opponentTeam;
         this.opponentStartingShields = opponentStartingShields;
+
+        this.battleState = new BattleState(
+            this.playerTeam,
+            this.opponentTeam,
+            (byte)this.opponentStartingShields,
+            false
+        );
     }
 
     public TeamBattleSolver(Creature playerCreature, Team<Creature> opponentTeam, int opponentStartingShields) {
@@ -32,10 +38,17 @@ public class TeamBattleSolver implements BattleSolver {
         this.playerTeam = new Team<>(playerCreature, null, null);
         this.opponentTeam = opponentTeam;
         this.opponentStartingShields = opponentStartingShields;
+
+        this.battleState = new BattleState(
+            this.playerTeam,
+            this.opponentTeam,
+            (byte)this.opponentStartingShields,
+            false
+        );
     }
 
     public void enableLogging() {
-        this.shouldLog = true;
+        this.battleState.enableLogging();
     }
     
     private void addStateWithPruning(List<BattleState> states, BattleState newState) {
@@ -66,14 +79,7 @@ public class TeamBattleSolver implements BattleSolver {
         final List<BattleState> finishedStates = new ArrayList<>();
         int fastestWinTime = Integer.MAX_VALUE;
 
-        activeStates.add(
-            new BattleState(
-                this.playerTeam,
-                this.opponentTeam,
-                (byte)this.opponentStartingShields,
-                this.shouldLog
-            )
-        );
+        activeStates.add(this.battleState);
 
         while (!activeStates.isEmpty()) {
             //grouping states by how comparable they are to reduce the n in O(n^2) for pruning

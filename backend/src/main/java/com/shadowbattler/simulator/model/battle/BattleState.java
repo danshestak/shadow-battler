@@ -8,7 +8,7 @@ import com.shadowbattler.simulator.model.Team;
 
 public final class BattleState {
     public final BattleContext context;
-    public final BattleLog log;
+    public BattleLog log;
 
     public short turnsElapsed;
     public int timeElapsed;
@@ -142,6 +142,12 @@ public final class BattleState {
         } else {
             final int shift = (index - 3) << 4;
             this.enemyHpLong = (this.enemyHpLong & ~(0xFFFFL << shift)) | ((value & 0xFFFFL) << shift);
+        }
+    }
+
+    public void enableLogging() {
+        if (this.log == null) {
+            this.log = new BattleLog();
         }
     }
 

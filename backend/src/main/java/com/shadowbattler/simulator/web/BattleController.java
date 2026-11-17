@@ -215,6 +215,7 @@ public class BattleController {
                     new Team<>(enemyCreatures), 
                     opponent.getTitle().getShields()
                 );
+                // solver.enableLogging();
                 solver.solve();
                 return ResponseEntity.ok(List.of(solver.getBattleResult()));
             }

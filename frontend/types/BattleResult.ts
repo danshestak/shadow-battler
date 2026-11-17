@@ -3,6 +3,15 @@ import { Move } from "./Move"
 import { Opponent } from "./Opponent"
 import { Species } from "./Species"
 
+export type LogEntry = {
+    action: "NONE" | "FAST" | "STUN" | "SWITCH_1" | "SWITCH_2" | "SWITCH_3" | "CHARGED_1" | "CHARGED_2",
+    afterHp: number,
+    beforeHp: number,
+    player: boolean,
+    time: number,
+    turn: number
+}
+
 export type BattleResultRaw = {
     timeElapsed: number,
     timeElapsedVariance: number,
@@ -16,6 +25,7 @@ export type BattleResultRaw = {
     playerChargedMove2?: string,
     playerSpecies: string,
     opponent: string,
+    log: undefined | LogEntry[]
 }
 
 export type BattleResult = {
@@ -31,6 +41,7 @@ export type BattleResult = {
     playerChargedMove2?: Move,
     playerSpecies: Species,
     opponent: Opponent,
+    log: undefined | unknown[]
 }
 
 export const BattleResult = {
@@ -47,7 +58,8 @@ export const BattleResult = {
             playerSpecies: clientData.species[raw.playerSpecies],
             opponent: clientData.opponents[raw.opponent],
             playerLevel: raw.playerLevel,
-            trainerLevel: raw.trainerLevel
+            trainerLevel: raw.trainerLevel,
+            log: raw.log
         }
     }
 }

@@ -3,17 +3,67 @@ package com.shadowbattler.simulator.model.battle;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
+
 public class BattleLog {
     private final List<LogEntry> list;
 
-    public static record LogEntry(
-        boolean isPlayer,
-        byte action,
-        int beforeHp,
-        int afterHp,
-        int time,
-        int turn
-    ) {
+    public static class LogEntry {
+        final boolean isPlayer;
+        final byte action;
+        final int beforeHp;
+        final int afterHp;
+        final int time;
+        final int turn;
+
+        LogEntry(
+            boolean isPlayer,
+            byte action,
+            int beforeHp,
+            int afterHp,
+            int time,
+            int turn
+        ) {
+            this.isPlayer = isPlayer;
+            this.action = action;
+            this.beforeHp = beforeHp;
+            this.afterHp = afterHp;
+            this.time = time;
+            this.turn = turn;
+        }
+
+        public boolean isPlayer() {
+            return this.isPlayer;
+        }
+
+        @JsonIgnore
+        public byte getAction() {
+            return this.action;
+        }
+
+        @JsonProperty(value="action")
+        public String getActionName() {
+            return Actions.getName(this.action);
+        }
+
+        public int getBeforeHp() {
+            return this.beforeHp;
+        }
+
+        public int getAfterHp() {
+            return this.afterHp;
+        }
+
+        public int getTime() {
+            return this.time;
+        }
+
+        public int getTurn() {
+            return this.turn;
+        }
+
         @Override
         public String toString() {
             final StringBuilder sb = new StringBuilder();
@@ -48,6 +98,11 @@ public class BattleLog {
     public BattleLog(BattleLog other) {
         this.list = new ArrayList<>(other.list);
     }
+
+    @JsonValue
+    public List<LogEntry> getEntries() {
+        return List.copyOf(this.list);
+    }
     
     /**
      * logs an entry performed in the given state. entries must be logged sequentially
@@ -61,7 +116,7 @@ public class BattleLog {
     public void addEntry(BattleState state, boolean isPlayer, byte action, int beforeHp, int afterHp) {
         if (!list.isEmpty()) {
             final LogEntry last = this.list.getLast();
-            if (last.time() > state.timeElapsed || last.turn() > state.turnsElapsed) {
+            if (last.getTime() > state.timeElapsed || last.getTurn() > state.turnsElapsed) {
                 throw new IllegalStateException("attempted to add log entry that occurs before previous entry");
             }
         }

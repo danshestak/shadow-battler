@@ -46,9 +46,9 @@ public final class Actions {
         } else if (action == 2) {
             return "STUN";
         } else if (isChargedAttack(action)) {
-            return "CHARGED_" + getId(action);
+            return "CHARGED_" + (getId(action)+1);
         } else if (isSwitch(action)) {
-            return "SWITCH_" + getId(action);
+            return "SWITCH_" + (getId(action)+1);
         }
         return "UNKNOWN";
     }
